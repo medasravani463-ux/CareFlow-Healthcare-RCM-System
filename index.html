@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareFlow | Healthcare RCM System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CareFlow</h1>
+        <p>Healthcare Revenue Cycle Management System</p>
+    </header>
+
+    <nav>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('patients')">Patients</button>
+        <button onclick="showSection('insurance')">Insurance</button>
+        <button onclick="showSection('billing')">Billing</button>
+    </nav>
+
+    <main>
+        <section id="dashboard" class="section">
+            <h2>Dashboard</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Patients</h3>
+                    <p id="patientCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Insurance Pending</h3>
+                    <p id="pendingCount">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Payments</h3>
+                    <p id="paymentTotal">₹0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="patients" class="section hidden">
+            <h2>Patient Registration</h2>
+            <form id="patientForm">
+                <input id="patientName" placeholder="Patient Name" required>
+                <input id="patientId" placeholder="Patient ID" required>
+                <input id="patientPhone" placeholder="Phone Number">
+                <button type="submit">Add Patient</button>
+            </form>
+            <div id="patientList"></div>
+        </section>
+
+        <section id="insurance" class="section hidden">
+            <h2>Insurance Verification</h2>
+            <p>Update the insurance verification status for each patient.</p>
+            <div id="insuranceList"></div>
+        </section>
+
+        <section id="billing" class="section hidden">
+            <h2>Billing & Payment Posting</h2>
+            <form id="billingForm">
+                <input id="billPatientId" placeholder="Patient ID" required>
+                <input id="billAmount" type="number" min="0.01" step="0.01" placeholder="Bill Amount" required>
+                <input id="paidAmount" type="number" min="0" step="0.01" placeholder="Payment Received" required>
+                <button type="submit">Save Payment</button>
+            </form>
+            <div id="billingList"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
